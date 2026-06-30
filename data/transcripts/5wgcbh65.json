@@ -1,0 +1,40 @@
+{
+  "job_id": "5wgcbh65",
+  "model": "base",
+  "text": "Dancing in the masquerade, idle truth and plain sight jaded. Pop, roll, click, shot. Who will I be today or not? But such a tide as moving seems asleep, too full for sound and foam. When that witch drew from out the boundless deep turns again home, twilight and evening bell and after that.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 6.0,
+      "text": "Dancing in the masquerade, idle truth and plain sight jaded."
+    },
+    {
+      "start": 6.0,
+      "end": 8.0,
+      "text": "Pop, roll, click, shot."
+    },
+    {
+      "start": 8.0,
+      "end": 10.0,
+      "text": "Who will I be today or not?"
+    },
+    {
+      "start": 10.0,
+      "end": 15.0,
+      "text": "But such a tide as moving seems asleep, too full for sound and foam."
+    },
+    {
+      "start": 15.0,
+      "end": 19.0,
+      "text": "When that witch drew from out the boundless deep turns again home,"
+    },
+    {
+      "start": 19.0,
+      "end": 22.0,
+      "text": "twilight and evening bell and after that."
+    }
+  ],
+  "duration_seconds": 24.0,
+  "processing_seconds": 6.663,
+  "language": "en"
+}

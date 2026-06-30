@@ -1,0 +1,15 @@
+{
+  "job_id": "nw7r6i57",
+  "model": "base",
+  "text": "The still smell of old beer lingers.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.0,
+      "text": "The still smell of old beer lingers."
+    }
+  ],
+  "duration_seconds": 3.347,
+  "processing_seconds": 16.329,
+  "language": "en"
+}

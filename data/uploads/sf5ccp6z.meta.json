@@ -1,0 +1,10 @@
+{
+  "job_id": "sf5ccp6z",
+  "original_filename": "testaudio_16000_test01_20s.wav",
+  "uploaded_at": "2026-06-30T04:50:27.367986+00:00",
+  "stored_path": "C:\\Users\\User\\Downloads\\SpeectToText Piepline\\data\\uploads\\sf5ccp6z.wav",
+  "suffix": ".wav",
+  "size_bytes": 768042,
+  "status": "transcribed",
+  "transcript_path": "C:\\Users\\User\\Downloads\\SpeectToText Piepline\\data\\transcripts\\sf5ccp6z.json"
+}

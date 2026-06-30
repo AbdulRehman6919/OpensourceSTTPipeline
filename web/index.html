@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Speech-to-Text Pipeline</title>
+  <style>
+    :root {
+      --bg: #f4f7ff;
+      --card: #ffffff;
+      --text: #1f2a3b;
+      --muted: #607089;
+      --accent: #0f766e;
+      --border: #dde5f2;
+      --json-bg: #0f1d3a;
+      --json-text: #e6efff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #fff7e8 0%, var(--bg) 100%);
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 28px auto;
+      padding: 0 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(20, 35, 62, 0.08);
+    }
+    h1 { margin: 0 0 6px 0; }
+    p { margin: 0 0 14px 0; color: var(--muted); }
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .file {
+      flex: 1;
+      min-width: 260px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      background: #fbfcff;
+    }
+    button {
+      border: 1px solid #0d9488;
+      background: linear-gradient(180deg, #0d9488, var(--accent));
+      color: #fff;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .muted { color: var(--muted); font-size: 14px; min-height: 20px; }
+    pre {
+      background: var(--json-bg);
+      color: var(--json-text);
+      border-radius: 10px;
+      padding: 14px;
+      min-height: 200px;
+      overflow: auto;
+      margin: 8px 0 0 0;
+    }
+    @media (max-width: 700px) {
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Speech-to-Text Pipeline</h1>
+      <p>Single endpoint mode: upload once and get transcript + timestamps in one response.</p>
+
+      <div class="row">
+        <div class="file">
+          <input id="fileInput" type="file" accept=".wav,.mp3,.m4a,.flac,.ogg,.aac,.mp4,.webm" />
+        </div>
+        <button id="processBtn">Process Audio</button>
+      </div>
+
+      <div id="status" class="muted">Ready.</div>
+      <pre id="output">{}</pre>
+    </div>
+  </div>
+
+  <script>
+    const processUrl = "/process";
+    const fileInput = document.getElementById("fileInput");
+    const processBtn = document.getElementById("processBtn");
+    const status = document.getElementById("status");
+    const output = document.getElementById("output");
+
+    function setStatus(message) {
+      status.textContent = message;
+    }
+
+    function setOutput(data) {
+      output.textContent = JSON.stringify(data, null, 2);
+    }
+
+    async function parseJsonResponse(response) {
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(body.detail || `Request failed (${response.status})`);
+      }
+      return body;
+    }
+
+    processBtn.addEventListener("click", async () => {
+      const file = fileInput.files[0];
+      if (!file) {
+        setStatus("Please choose an audio file first.");
+        return;
+      }
+      processBtn.disabled = true;
+      setStatus("Processing...");
+      try {
+        const formData = new FormData();
+        formData.append("file", file);
+        const response = await fetch(processUrl, { method: "POST", body: formData });
+        const data = await parseJsonResponse(response);
+        setOutput(data);
+        setStatus("Done. Transcript and segment timestamps generated.");
+      } catch (error) {
+        setStatus(error.message);
+      } finally {
+        processBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
